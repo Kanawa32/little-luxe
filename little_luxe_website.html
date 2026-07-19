@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Luxe — Kids Ready to Wear & Cute Turbans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-primary: #f8a5c2;
+            --pink-light: #ffe6f0;
+            --pink-dark: #e06c9f;
+            --gold: #d4a843;
+            --gold-light: #f0d78c;
+            --cream: #fff9f5;
+            --text-dark: #4a3b3b;
+            --text-muted: #8a7a7a;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--cream) 50%, var(--pink-light) 100%);
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            opacity: 0.15;
+            background: var(--pink-primary);
+        }
+
+        .hero::before {
+            top: -100px;
+            left: -100px;
+        }
+
+        .hero::after {
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--pink-primary);
+            font-size: 1.2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .logo-container {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .crown {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .brand-name .little {
+            color: var(--pink-dark);
+            font-style: italic;
+            display: block;
+            font-size: 3.5rem;
+        }
+
+        .brand-name .luxe {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-size: 3rem;
+        }
+
+        .tagline-products {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .tagline-products span {
+            color: var(--pink-dark);
+        }
+
+        .bow-divider {
+            font-size: 2rem;
+            margin: 1rem 0;
+            color: var(--pink-primary);
+        }
+
+        .slogan {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            color: var(--pink-dark);
+            margin-top: 0.5rem;
+        }
+
+        .slogan .sparkle {
+            color: var(--gold);
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            margin-top: 2.5rem;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 40px rgba(248, 165, 194, 0.2);
+            z-index: 2;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-bar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(248, 165, 194, 0.3);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--pink-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .contact-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            letter-spacing: 2px;
+        }
+
+        .whatsapp-icon {
+            width: 45px;
+            height: 45px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Concept Section */
+        .concept-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .concept-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pink-light) 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 2px solid rgba(248, 165, 194, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: var(--pink-primary);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .concept-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .concept-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .heart-decoration {
+            font-size: 2rem;
+            color: var(--pink-primary);
+            margin: 1rem 0;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+        }
+
+        .section-title span {
+            color: var(--pink-dark);
+            font-style: italic;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(248, 165, 194, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink-primary), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(248, 165, 194, 0.2);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(135deg, var(--pink-light), var(--cream));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--pink-dark);
+            border: 2px solid var(--pink-primary);
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .feature-heart {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: var(--gold-light);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--pink-dark) 0%, var(--pink-primary) 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--cream);
+            border-radius: 50%;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-hearts {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-name { font-size: 3rem; }
+            .brand-name .little { font-size: 2.5rem; }
+            .brand-name .luxe { font-size: 2rem; letter-spacing: 4px; }
+            .slogan { font-size: 1.3rem; }
+            .contact-number { font-size: 1.1rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .concept-container { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-hearts">
+            <span class="heart" style="top:10%;left:15%;animation-delay:0s;">&#9829;</span>
+            <span class="heart" style="top:20%;right:20%;animation-delay:1s;">&#9829;</span>
+            <span class="heart" style="top:60%;left:10%;animation-delay:2s;">&#9829;</span>
+            <span class="heart" style="top:70%;right:15%;animation-delay:3s;">&#9829;</span>
+            <span class="heart" style="top:40%;left:80%;animation-delay:1.5s;">&#9829;</span>
+        </div>
+
+        <div class="logo-container">
+            <div class="crown">&#128081;</div>
+            <h1 class="brand-name">
+                <span class="little">Little</span>
+                <span class="luxe">Luxe</span>
+            </h1>
+            <p class="tagline-products">Kids Ready to Wear <span>&hearts;</span> Cute Turbans</p>
+            <div class="bow-divider">&#127872;</div>
+            <p class="slogan"><span class="sparkle">&#10022;</span> Where Little Style Shines. <span class="sparkle">&#10022;</span></p>
+        </div>
+
+        <div class="contact-bar">
+            <div class="contact-icon">&#128222;</div>
+            <div class="contact-info">
+                <div class="contact-label">Calls & WhatsApp</div>
+                <div class="contact-number">0703 704 2283</div>
+            </div>
+            <a href="https://wa.me/2347037042283" class="whatsapp-icon" target="_blank" title="Chat on WhatsApp">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section class="concept-section">
+        <div class="concept-container fade-in">
+            <div class="heart-decoration">&#9829;</div>
+            <h2 class="concept-label">Our Concept</h2>
+            <p class="concept-text">
+                At Little Luxe, we believe every child deserves to look and feel special. 
+                We create stylish, comfortable and high-quality ready-to-wear outfits and 
+                adorable turbans that bring out the beauty, confidence and uniqueness in 
+                every little one. Made with love, designed for memories.
+            </p>
+            <div class="heart-decoration">&#9829;</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 class="section-title">Why Choose <span>Little Luxe</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">&#128087;</div>
+                <h3 class="feature-title">Stylish</h3>
+                <p class="feature-desc">Trendy designs that make little ones shine.</p>
+                <div class="feature-heart">&#9829;</div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">&#127872;</div>
+                <h3 class="feature-title">Adorable Turbans</h3>
+                <p class="feature-desc">Soft, stretchable & gentle for all-day comfort.</p>
+                <div class="feature-heart">&#9829;</div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">&#128150;</div>
+                <h3 class="feature-title">Comfort First</h3>
+                <p class="feature-desc">Premium fabrics that are soft, safe & child-friendly.</p>
+                <div class="feature-heart">&#9829;</div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">&#9989;</div>
+                <h3 class="feature-title">Quality You Trust</h3>
+                <p class="feature-desc">Carefully made with attention to every detail.</p>
+                <div class="feature-heart">&#9829;</div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">&#127873;</div>
+                <h3 class="feature-title">Made With Love</h3>
+                <p class="feature-desc">Every piece is made to create beautiful little memories.</p>
+                <div class="feature-heart">&#9829;</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Cute Outfits. Adorable Turbans. Precious Memories.</p>
+        <div class="footer-hearts">&#9829; &#9829; &#9829;</div>
+        <p class="copyright">&copy; 2026 Little Luxe. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for any anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
